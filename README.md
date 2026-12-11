@@ -21,6 +21,14 @@ The lab runs on a single-node K3s cluster hosted on an Ubuntu virtual machine on
 
 ## Architecture Overview
 
+### Architecture diagrams
+
+This lab demonstrates stateful Kubernetes deployment, storage boundaries and operational validation. A single K3s node runs Immich and its dependencies. Application data and PostgreSQL use separate local PVs on one SSD. Read-only NFS-backed storage provides the original media, and a read-only local path provides the pilot library. PV hostname affinity and host mounts constrain where the workloads can run.
+
+- [System context](docs/c4-l1-system-context.md) covers the user, hosting and storage boundary.
+- [Containers and Services](docs/c4-l2-container.md) traces the configured application routes.
+- [Deployment and storage placement](docs/deployment-diagram.md) shows the controllers, pods and volume bindings.
+
 ```text
                        Proxmox VE
                            |
